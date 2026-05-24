@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --emerald-900: #014d40;
+  --emerald-700: #0f766e;
+  --gold-400: #f59e0b;
+  --gold-500: #d97706;
+  --glass: rgba(255,255,255,0.06);
+}
+
+body {
+  @apply bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-slate-100 antialiased;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Buttons and form controls */
+button,
+input,
+textarea {
+  @apply outline-none;
+}
+
+/* Floating card animation */
+.float-y {
+  transform: translateY(0);
+  transition: transform 350ms cubic-bezier(.2,.9,.3,1), box-shadow 350ms;
+}
+.float-y:hover {
+  transform: translateY(-8px) scale(1.01);
+}
+
+/* Subtle glass panel */
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+}
+
+/* Smooth fades */
+.fade-in {
+  animation: fadeIn 260ms ease-out both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility for gradient text */
+.text-gold {
+  background: linear-gradient(90deg, var(--gold-400), #fca311);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Cards default */
+.card-surface {
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(7,10,9,0.6), rgba(7,10,9,0.5));
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
