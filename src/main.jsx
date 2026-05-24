@@ -1,0 +1,24 @@
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import './index.css';
+import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
+import { StoreProvider } from './context/StoreContext';
+import ToastContainer from './components/ToastContainer';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <AuthProvider>
+        <StoreProvider>
+          <ToastProvider>
+            <App />
+            <ToastContainer />
+          </ToastProvider>
+        </StoreProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  </React.StrictMode>
+);
